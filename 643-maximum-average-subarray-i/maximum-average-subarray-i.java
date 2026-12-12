@@ -5,15 +5,15 @@ class Solution {
         for(int i=0;i<k;i++){
             sum +=arr[i];
         }
-        double avg =(double) sum/k;
-        double max = avg;
+        
+        double max = sum;
 
         for(int i=k;i<n;i++){
             sum -= arr[i-k];
             sum += arr[i];
-            avg = (double)sum/k;
-            max = Math.max(max,avg);
+            
+            max = Math.max(max,sum);
         }
-        return max;
+        return (double)max/k;
     }
 }
